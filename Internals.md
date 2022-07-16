@@ -16,3 +16,6 @@ The bundler is the core part of Topaz, allowing plugins and themes to "just" run
 Some features are out of scope / unneeded for it's purpose and won't be done, such as:
 - Minification, code splitting, tree shaking - as plugins are cached/stored locally size is not a focus
 - Transpiling down ES levels (ES5/etc) - Topaz targets latest browsers only
+
+## Storage
+Topaz stores with IndexedDB with a custom wrapper (see `storage.js`) which also features localStorage compat. It just stores an object (`store`) in one object store in one value, to allow sync operations (not requiring async). This also allows it to act as a cache.
